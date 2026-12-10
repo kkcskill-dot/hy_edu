@@ -33,6 +33,7 @@ TEXT = {
     "hard_u05": (["u05"], 20, range(1, 100)),
     "hard_u06a": (["u06"], 15, range(1, 100)), "hard_u06b": (["u06"], 15, range(101, 200)),
     "hard_u07": (["u07"], 20, range(1, 100)),
+    "hard_u08a": (["u08"], 15, range(1, 100)), "hard_u08b": (["u08"], 15, range(101, 200)),
 }
 NEWS = {
     "hard_n977_979": ([f"n{i}" for i in range(977, 980)], 8, range(1, 100)),
@@ -101,7 +102,7 @@ def load(names=None):
 def check_item(q, sections, pages):
     key = q.get("id", "ID 없음")
     errs = []
-    m = re.fullmatch(r"hd-(u0[1-7]|n9\d\d)-(\d{3})", key)
+    m = re.fullmatch(r"hd-(u0[1-8]|n9\d\d)-(\d{3})", key)
     if not m or m.group(1) != q.get("key"):
         errs.append(f"{key}: ID 형식 오류")
         return errs

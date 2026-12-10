@@ -22,7 +22,7 @@ ISSUES = range(977, 997)
 
 def unit_titles(base):
     titles = {}
-    for md in sorted((base / "original").glob("0[1-7]_*.md")):
+    for md in sorted((base / "original").glob("0[1-8]_*.md")):
         first = md.read_text(encoding="utf-8").splitlines()[0]
         m = re.match(r"#\s*\S*\s*제(\d+)단원 교본 원본:\s*(.+)", first)
         titles[int(m.group(1))] = m.group(2).strip()
@@ -102,7 +102,7 @@ def hard(base):
     _, sections = exam_check.load()
     titles = unit_titles(base)
     sets = []
-    for unit in range(1, 8):
+    for unit in range(1, 9):
         qs = [q for q in items if q["key"] == f"u{unit:02d}"]
         if not qs:
             continue
@@ -129,9 +129,9 @@ def build(base):
     out.mkdir(parents=True, exist_ok=True)
     # 세 묶음을 모두 만든 뒤에 아래에서 필드를 지움 (textbook()은 교본 문항 원본을 그대로 쓰고,
     # hard_check.verify()·hard()가 다시 부르는 exam_check.load()는 그 원본의 unit 값을 읽음)
-    groups = [("textbook", "기본강의", "2026 교본 7개 단원", textbook(base)),
+    groups = [("textbook", "기본강의", "2026 교본 8개 단원", textbook(base)),
               ("news", "소식지", f"2026 소식지 {ISSUES.start}~{ISSUES.stop - 1}호", news(base)),
-              ("hard", "고난도", f"중·상 난이도 · 교본 7개 단원 + 소식지 {len(ISSUES)}개 호", hard(base))]
+              ("hard", "고난도", f"중·상 난이도 · 교본 8개 단원 + 소식지 {len(ISSUES)}개 호", hard(base))]
     catalog = {"groups": []}
     written = set()
     for key, title, sub, sets in groups:

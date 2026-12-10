@@ -75,6 +75,16 @@
 
 <div class="mock-exam" data-src="quiz/u07.json" data-part="mc" data-type="blank"></div>
 
+## 제8강 · 근로기준법
+
+### 직접 입력 (75문항)
+
+<div class="mock-exam" data-src="quiz/u08.json" data-part="blank"></div>
+
+### 보기 선택 (50문항)
+
+<div class="mock-exam" data-src="quiz/u08.json" data-part="mc" data-type="blank"></div>
+
 ## 2026 소식지 · 977~996호
 
 ### 직접 입력 · 핵심 기사 (486문항)

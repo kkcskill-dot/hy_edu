@@ -235,10 +235,10 @@ test('old textbook exam still grades by its own state and source format', () => 
   const t = setup();
   const data = read('mock/set1.json');
   const root = t.mount(data);
-  assert.equal(answer(root, data), 20);
+  assert.equal(answer(root, data), 23);
   root.querySelector('.mx-submit').click();
-  assert.equal(root.querySelectorAll('.mx-q.is-correct').length, 20);
-  assert.equal(root.querySelectorAll('.mx-fb a[href^="#/original/"]').length, 20);
+  assert.equal(root.querySelectorAll('.mx-q.is-correct').length, 23);
+  assert.equal(root.querySelectorAll('.mx-fb a[href^="#/original/"]').length, 23);
   assert.equal(JSON.parse(t.w.localStorage.getItem('hyedu.mock.set1')).history[0].score, 100);
   t.dom.window.close();
 });

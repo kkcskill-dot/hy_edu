@@ -1786,7 +1786,7 @@
 
   <script>
     // 배포 버전 (push 전에 web_builder.py가 갱신하고 version.json에도 같은 값을 씀)
-    var BUILD = '20261126-120042';
+    var BUILD = '20261210-223333';
 
     /* ---------- 배포 후 자동 갱신 (강제 새로고침 불필요) ----------
        GitHub Pages는 10분, nginx는 설정에 따라 그 이상 브라우저가 파일을 캐시할 수 있음.
@@ -1947,8 +1947,8 @@
         a.classList.toggle('is-done', isDone);
         if (m) { lectures++; if (isDone) lecturesDone++; }
         var mock = key.match(/^mock\/0(\d)_/);
-        var quiz = key.match(/^quiz\/0(\d)_/);
-        var score = mock ? lastMockScore(mock[1]) : quiz ? lastQuizScore(quiz[1]) : null;
+        var quiz = unitOf(LEC_QUIZ, key);
+        var score = mock ? lastMockScore(mock[1]) : quiz ? lastQuizScore(quiz) : null;
         if (score !== null) html += '<span class="nav-badge score">' + score + '점</span>';
         else if (isDone) html += '<span class="nav-badge done" aria-label="학습 완료">✓</span>';
         a.innerHTML = html;
@@ -1968,7 +1968,7 @@
         nav.insertBefore(card, nav.firstChild);
       }
       var pct = lectures ? Math.round(lecturesDone / lectures * 100) : 0;
-      card.innerHTML = '<div class="nav-progress-top"><span>7대 코스 학습 진도</span><b>' + lecturesDone + ' / ' + lectures + '</b></div>' +
+      card.innerHTML = '<div class="nav-progress-top"><span>8대 코스 학습 진도</span><b>' + lecturesDone + ' / ' + lectures + '</b></div>' +
         '<div class="nav-progress-bar"><i style="width:' + pct + '%"></i></div>' +
         (lecturesDone ? '' : '<div class="nav-progress-hint">각 강의 끝의 ‘✅ 학습 완료’ 버튼을 누르면 여기에 체크됩니다.</div>');
 
@@ -2237,9 +2237,15 @@
     var LEC_POS = { top: '48.33% 19.6%', bottom: '48.33% 79.63%' };
     var lec = null;
 
+    // 단원 번호 → 핵심노트·단원평가 파일 앞부분 (8강은 08_ 자리가 기출·소식지 문서라 11_·09_)
+    var LEC_SUMMARY = [null, 'summary/01_', 'summary/02_', 'summary/03_', 'summary/04_', 'summary/05_', 'summary/06_', 'summary/07_', 'summary/11_'];
+    var LEC_QUIZ = [null, 'quiz/01_', 'quiz/02_', 'quiz/03_', 'quiz/04_', 'quiz/05_', 'quiz/06_', 'quiz/07_', 'quiz/09_'];
+    function unitOf(list, path) {
+      for (var u = 1; u < list.length; u++) if (path.indexOf(list[u]) === 0) return u;
+      return 0;
+    }
     function lecUnit() {
-      var m = decodeURIComponent(location.hash).match(/#\/summary\/0([1-7])_/);
-      return m ? Number(m[1]) : 0;
+      return unitOf(LEC_SUMMARY, decodeURIComponent(location.hash).replace(/^#\//, ''));
     }
     function lecPlain(el) {
       var c = el.cloneNode(true);
@@ -2479,8 +2485,8 @@
           }).join('') + '</div><div class="lv-fb" hidden></div></div>';
       } else {
         var u = lec.unit;
-        var nextLec = u < 7 ? document.querySelector('.sidebar-nav a[href*="summary/0' + (u + 1) + '_"]') : null;
-        var quizLink = document.querySelector('.sidebar-nav a[href*="quiz/0' + u + '_"]');
+        var nextLec = u + 1 < LEC_SUMMARY.length ? document.querySelector('.sidebar-nav a[href*="' + LEC_SUMMARY[u + 1] + '"]') : null;
+        var quizLink = document.querySelector('.sidebar-nav a[href*="' + LEC_QUIZ[u] + '"]');
         html = '<div class="lv-panel"><div class="lv-kicker">제' + u + '강 · 강의 끝</div><div class="lv-title">수고했습니다 🎉</div>' +
           '<p class="lv-desc">이 단원을 학습 완료로 표시했습니다. 문제로 확인해 보세요.</p><div class="lv-links">' +
           (quizLink ? '<a class="primary" href="' + quizLink.getAttribute('href') + '">✍️ 제' + u + '강 단원평가 풀기</a>' : '') +
@@ -2692,7 +2698,8 @@
       { title: '인사규정 및 상벌규정', doc: 'original/04_교본원본_인사상벌규정.md' },
       { title: '자산관리규정', doc: 'original/05_교본원본_자산관리규정.md' },
       { title: '의료법', doc: 'original/06_교본원본_의료법.md' },
-      { title: '국민건강보험법 및 요양급여기준', doc: 'original/07_교본원본_국민건강보험법.md' }
+      { title: '국민건강보험법 및 요양급여기준', doc: 'original/07_교본원본_국민건강보험법.md' },
+      { title: '근로기준법', doc: 'original/08_교본원본_근로기준법.md' }
     ];
     var MX_MARKS = ['①', '②', '③', '④', '⑤'];
 

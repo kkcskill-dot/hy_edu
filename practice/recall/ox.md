@@ -47,6 +47,12 @@ O/X 16문항
 
 <div class="mock-exam" data-src="quiz/u07.json" data-part="ox"></div>
 
+## 제8강 · 근로기준법
+
+O/X 74문항
+
+<div class="mock-exam" data-src="quiz/u08.json" data-part="ox"></div>
+
 ## 2026 소식지 · 977~996호
 
 ### O/X (1136문항)

@@ -65,7 +65,7 @@ class RecallSeparationTests(unittest.TestCase):
         pages += list((BASE / "mock").glob("*.md"))
         pages += [BASE / "practice/news2026" / name
                   for name in ("quiz.md", "mock1.md", "mock2.md", "mock3.md", "mock4.md")]
-        self.assertEqual(len(list((BASE / "quiz").glob("0*.md"))), 8)
+        self.assertEqual(len(list((BASE / "quiz").glob("0*.md"))), 9)
         for page in pages:
             widgets = Widgets(page.read_text(encoding="utf-8")).items
             self.assertTrue(widgets, page.name)

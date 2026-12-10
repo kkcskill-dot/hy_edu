@@ -19,11 +19,12 @@ from quiz_items import IMG_OK, OCR_FIX, QUIZ
 UNIT_TITLES = {
     1: "연세대학교 의료원 현황 및 주요 현안", 2: "연세대학교 의료원 역사 및 가치", 3: "보건의료 정책 변화",
     4: "인사규정 및 상벌규정", 5: "자산관리규정", 6: "의료법", 7: "국민건강보험법 및 요양급여기준",
+    8: "근로기준법",
 }
 PAGE_NAMES = {
     1: "01_의료원현황_단원평가.md", 2: "02_역사및가치_단원평가.md", 3: "03_보건의료정책_단원평가.md",
     4: "04_인사상벌규정_단원평가.md", 5: "05_자산관리규정_단원평가.md", 6: "06_의료법_단원평가.md",
-    7: "07_국민건강보험법_단원평가.md",
+    7: "07_국민건강보험법_단원평가.md", 8: "09_근로기준법_단원평가.md",
 }
 PARTS = [("blank", "① 빈칸 채우기"), ("ox", "② O/X"), ("mc", "③ 5지선다")]
 SEP = re.compile(r" … | · | — | → ")
@@ -171,7 +172,7 @@ def to_json(u, part, it):
 
 def page_md(u, counts):
     title = UNIT_TITLES[u]
-    nxt = (f'<a class="complete-btn" href="#/quiz/{PAGE_NAMES[u + 1]}">제{u + 1}강 단원평가 ➔</a>' if u < 7
+    nxt = (f'<a class="complete-btn" href="#/quiz/{PAGE_NAMES[u + 1]}">제{u + 1}강 단원평가 ➔</a>' if u < 8
            else '<a class="complete-btn" href="#/mock/01_실전모의고사_1회.md">실전 모의고사 1회 ➔</a>')
     out = [
         "<!-- 이 문서는 web_builder.py 가 tools/quiz_items.py 로 만듭니다. 고칠 때는 tools/quiz_items.py 를 고치세요. -->",
@@ -227,4 +228,4 @@ def build(base: Path):
         main_counts = {**counts, "mc": sum(practice_type(q) == "mc" for q in data["parts"]["mc"])}
         (out_dir / PAGE_NAMES[u]).write_text(page_md(u, main_counts), encoding="utf-8")
         total += sum(counts.values())
-    print(f"✍️ 단원평가: 7개 단원 {total}문항(자동 추출 {n_auto}) 원문 대조 통과 → quiz/")
+    print(f"✍️ 단원평가: {len(QUIZ)}개 단원 {total}문항(자동 추출 {n_auto}) 원문 대조 통과 → quiz/")

@@ -20,6 +20,7 @@ UNIT_PAGES = {
     5: "summary/05_자산관리규정.md",
     6: "summary/06_의료법.md",
     7: "summary/07_국민건강보험법_및_요양급여기준.md",
+    8: "summary/11_근로기준법.md",
 }
 AREA_CLASS = {"NEWS": "news", "HIST": "hist", "LABOR": "labor", "HEALTH": "health", "MGMT": "mgmt", "ETC": "etc"}
 OUT_NAME = "summary/08_역대기출분석_및_실전합격가이드.md"
@@ -32,7 +33,7 @@ def norm(s):
 
 def load_sources(base: Path):
     pages = {}
-    for md in sorted((base / "original").glob("0[1-7]_*.md")):
+    for md in sorted((base / "original").glob("0[1-8]_*.md")):
         unit = int(md.name[:2])
         parts = re.split(r"=== \[PDF (\d+)쪽 / 총 \d+쪽\] ===", md.read_text(encoding="utf-8"))
         for i in range(1, len(parts), 2):
@@ -125,7 +126,7 @@ def item_html(year, no, text, mpage, area, refs, with_year=False):
 
 def render():
     years = [2023, 2024, 2025]
-    order = list(range(1, 8)) + ["NEWS", "HIST", "LABOR", "HEALTH", "MGMT", "ETC"]
+    order = list(range(1, 9)) + ["NEWS", "HIST", "LABOR", "HEALTH", "MGMT", "ETC"]
     count = Counter((y, a) for y, _, _, _, a, _ in ITEMS)
     total = Counter(y for y, *_ in ITEMS)
     n_all = len(ITEMS)
