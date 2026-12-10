@@ -85,6 +85,9 @@ def build():
     # 1-1d. 슬라이드 강의 데이터: 교본 슬라이드 + 그 쪽 핵심노트 줄
     import lecture_build
     lecture_build.build(BASE_DIR)
+    # 1-1d2. 파이널 체크(시험 1주일 전): 시험 포인트·기출 재출제·소식지 호별 점검 + D-7 계획
+    import finalcheck_build
+    finalcheck_build.build(BASE_DIR)
     # 1-1e. 2026 소식지: 원문 대조 후 호별 핵심노트·주제별 모아보기·문제은행·전 권 색인
     import webzine_build
     webzine_build.build(BASE_DIR)
@@ -115,6 +118,7 @@ def build():
         "배포 후 자동 갱신": "function checkForUpdate(",
         "슬라이드 강의": "function lecOpen(",
         "상단 탭": "function pageTabs(",
+        "파이널 체크": "function finalChecks(",
     }
     missing = [name for name, marker in required.items() if marker not in html]
     assert not missing, f"index.html에 필수 기능 코드가 없습니다: {', '.join(missing)}"

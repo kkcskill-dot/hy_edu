@@ -29,6 +29,18 @@
       <span>고난도 열기 ➔</span>
     </div>
   </a>
+
+  <a class="course-card" href="#/summary/12_파이널_체크.md">
+    <div>
+      <span class="card-tag">파이널 체크 • 시험 1주일 전</span>
+      <h4>🏁 파이널 체크 (D-7)</h4>
+      <p>시험 전 1주일 동안 하루 한 묶음씩 볼 계획표와 마지막 점검 목록입니다. 8개 단원 시험 포인트, 2026 교본에도 그대로 있는 기출, 소식지 20개 호를 하나씩 체크합니다.</p>
+    </div>
+    <div class="card-footer">
+      <span>✅ 누르면 체크 · 이 기기에 저장</span>
+      <span>점검 시작 ➔</span>
+    </div>
+  </a>
 </div>
 
 <div style="margin: 40px 0 20px;">

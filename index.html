@@ -840,6 +840,53 @@
     .markdown-section[data-kc-filter="out"] .kc-item:not(.is-out),
     .markdown-section[data-kc-filter="etc"] .kc-item:not(.is-etc) { display: none; }
 
+    /* 파이널 체크 (summary/12) — 누르면 체크, 이 기기에 저장 */
+    .markdown-section .fc-lead { color: var(--apple-subtext); font-size: 14.5px; margin: 6px 0 12px; }
+    .markdown-section .fc-progress {
+      display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 10px;
+      background: #fff; border: 1px solid var(--apple-border); border-radius: 14px; padding: 10px 14px; margin: 10px 0 14px;
+      font-size: 14px; font-weight: 700;
+    }
+    .markdown-section .fc-progress b { color: var(--apple-blue); font-variant-numeric: tabular-nums; }
+    .markdown-section .fc-progress i { grid-column: 1 / -1; display: block; height: 6px; border-radius: 3px; background: rgba(0, 0, 0, 0.07); overflow: hidden; }
+    .markdown-section .fc-progress u { display: block; height: 100%; width: 0; background: #16a34a; text-decoration: none; transition: width .2s; }
+    .markdown-section .fc-day {
+      background: #fff; border: 1px solid var(--apple-border); border-radius: 16px; padding: 10px 12px; margin: 12px 0;
+    }
+    .markdown-section .fc-day-head { font-weight: 800; font-size: 15px; margin: 2px 2px 6px; }
+    .markdown-section .fc-dday {
+      display: inline-block; min-width: 46px; text-align: center; font-size: 12.5px; font-weight: 800;
+      color: #fff; background: var(--apple-blue); border-radius: 999px; padding: 2px 8px; margin-right: 4px;
+    }
+    .markdown-section .fc-item {
+      display: flex; gap: 10px; align-items: flex-start; padding: 10px 6px; border-radius: 12px; cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .markdown-section .fc-item + .fc-item { border-top: 1px solid var(--apple-border); }
+    .markdown-section .fc-box {
+      flex: 0 0 24px; height: 24px; border-radius: 7px; border: 2px solid rgba(0, 0, 0, 0.25); background: #fff;
+      display: inline-flex; align-items: center; justify-content: center; margin-top: 1px;
+    }
+    .markdown-section .fc-item.is-checked .fc-box { background: #16a34a; border-color: #16a34a; }
+    .markdown-section .fc-item.is-checked .fc-box::after { content: '✓'; color: #fff; font-weight: 900; font-size: 15px; line-height: 1; }
+    .markdown-section .fc-text { flex: 1; min-width: 0; font-size: 15px; line-height: 1.6; overflow-wrap: anywhere; }
+    .markdown-section .fc-item.is-checked .fc-text { color: var(--apple-subtext); }
+    .markdown-section .fc-go { white-space: nowrap; font-size: 13.5px; font-weight: 700; margin-left: 4px; }
+    .markdown-section .fc-unit-links { font-size: 13.5px; margin: -4px 0 6px; }
+    .markdown-section .fc-memo {
+      background: #fffbeb; border: 1px solid rgba(217, 119, 6, 0.25); border-radius: 14px; padding: 10px 14px; margin: 12px 0; font-size: 14.5px;
+    }
+    .markdown-section details.fc-kc {
+      background: #fff; border: 1px solid var(--apple-border); border-radius: 16px; padding: 4px 10px; margin: 10px 0;
+    }
+    .markdown-section details.fc-kc > summary { font-weight: 800; padding: 10px 4px; cursor: pointer; }
+    .markdown-section details.fc-kc .kc-item { margin: 0; padding: 0; border: 0; background: transparent; }
+    .markdown-section .fc-reset-wrap { text-align: center; margin: 24px 0 8px; }
+    .markdown-section .fc-reset {
+      font: inherit; font-size: 14px; color: #b91c1c; background: #fff; border: 1px solid rgba(185, 28, 28, 0.3);
+      border-radius: 999px; padding: 8px 18px; cursor: pointer;
+    }
+
     /* 기출 복원 카드 (summary/08) — 메모 그대로 + 2026 교본·소식지 원문 */
     .markdown-section .kc-list { margin: 10px 0 28px; }
     .markdown-section .kc-sec {
@@ -1786,7 +1833,7 @@
 
   <script>
     // 배포 버전 (push 전에 web_builder.py가 갱신하고 version.json에도 같은 값을 씀)
-    var BUILD = '20261210-223333';
+    var BUILD = '20261210-224419';
 
     /* ---------- 배포 후 자동 갱신 (강제 새로고침 불필요) ----------
        GitHub Pages는 10분, nginx는 설정에 따라 그 이상 브라우저가 파일을 캐시할 수 있음.
@@ -2229,6 +2276,61 @@
         });
         a.parentNode.insertBefore(b, a.nextSibling);
       });
+    }
+
+    /* ---------- 파이널 체크: .fc-item 칸을 누르면 체크, 이 기기에 저장 ---------- */
+    var FC_KEY = 'hyedu.finalcheck';
+    function fcLoad() {
+      try { return JSON.parse(localStorage.getItem(FC_KEY)) || {}; } catch (e) { return {}; }
+    }
+    function fcSave(state) {
+      try { localStorage.setItem(FC_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+    function finalChecks() {
+      var sec = document.querySelector('.markdown-section');
+      if (!sec || !sec.querySelector('.fc-item')) return;
+      var state = fcLoad();
+      var items = sec.querySelectorAll('.fc-item');
+      function paint() {
+        var tally = {};
+        Array.prototype.forEach.call(items, function (it) {
+          var on = !!state[it.getAttribute('data-fc')];
+          it.classList.toggle('is-checked', on);
+          it.querySelector('.fc-box').setAttribute('aria-checked', on ? 'true' : 'false');
+          ['all', it.getAttribute('data-fc-group')].forEach(function (g) {
+            var t = tally[g] = tally[g] || [0, 0];
+            t[1]++; if (on) t[0]++;
+          });
+        });
+        Array.prototype.forEach.call(sec.querySelectorAll('.fc-progress'), function (p) {
+          var t = tally[p.getAttribute('data-fc-group')] || [0, 0];
+          p.querySelector('b').textContent = t[0] + ' / ' + t[1];
+          p.querySelector('u').style.width = (t[1] ? Math.round(t[0] / t[1] * 100) : 0) + '%';
+        });
+      }
+      function toggle(it) {
+        var k = it.getAttribute('data-fc');
+        if (state[k]) delete state[k]; else state[k] = 1;
+        fcSave(state);
+        paint();
+      }
+      Array.prototype.forEach.call(items, function (it) {
+        it.addEventListener('click', function (e) {
+          if (e.target.closest('a, button, summary')) return;
+          toggle(it);
+        });
+        it.querySelector('.fc-box').addEventListener('keydown', function (e) {
+          if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(it); }
+        });
+      });
+      var reset = sec.querySelector('.fc-reset');
+      if (reset) reset.addEventListener('click', function () {
+        if (!window.confirm('파이널 체크 표시를 모두 지울까요?')) return;
+        state = {};
+        fcSave(state);
+        paint();
+      });
+      paint();
     }
 
     /* ---------- 슬라이드 강의: 교본 슬라이드를 한 장씩 + 핵심노트 줄을 자막처럼 읽기 + 장마다 확인 문제 ---------- */
@@ -2683,6 +2785,7 @@
           wrap.appendChild(table);
         });
         kichulBadges();
+        finalChecks();
         pageTabs();
         lectureEntry();
         window.hyeduSetDrawer(false);
