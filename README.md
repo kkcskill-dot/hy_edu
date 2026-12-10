@@ -30,6 +30,17 @@
     </div>
   </a>
 
+  <a class="course-card" href="#/summary/13_최종_적중_키포인트.md">
+    <div>
+      <span class="card-tag">최종 정리 • 출제 적중</span>
+      <h4>🎯 최종 적중 키포인트</h4>
+      <p>시험 직전에 이 페이지만 보면 되도록 8개 단원과 2026 소식지에서 나올 것만 한 줄씩 골랐습니다. 기출에 나온 내용과 숫자·목록은 ★로 표시했고, 헷갈리기 쉬운 숫자는 따로 표로 묶었습니다.</p>
+    </div>
+    <div class="card-footer">
+      <span>★만 보기 · 원문 근거 포함</span>
+      <span>키포인트 열기 ➔</span>
+    </div>
+  </a>
   <a class="course-card" href="#/summary/12_파이널_체크.md">
     <div>
       <span class="card-tag">파이널 체크 • 시험 1주일 전</span>

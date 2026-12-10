@@ -88,6 +88,9 @@ def build():
     # 1-1d2. 파이널 체크(시험 1주일 전): 시험 포인트·기출 재출제·소식지 호별 점검 + D-7 계획
     import finalcheck_build
     finalcheck_build.build(BASE_DIR)
+    # 1-1d3. 최종 적중 키포인트: tools/key_*.py 를 원문 대조 후 한 페이지로
+    import keypoint_build
+    keypoint_build.build(BASE_DIR)
     # 1-1e. 2026 소식지: 원문 대조 후 호별 핵심노트·주제별 모아보기·문제은행·전 권 색인
     import webzine_build
     webzine_build.build(BASE_DIR)
@@ -119,6 +122,7 @@ def build():
         "슬라이드 강의": "function lecOpen(",
         "상단 탭": "function pageTabs(",
         "파이널 체크": "function finalChecks(",
+        "최종 적중 키포인트": "function keyPoints(",
     }
     missing = [name for name, marker in required.items() if marker not in html]
     assert not missing, f"index.html에 필수 기능 코드가 없습니다: {', '.join(missing)}"

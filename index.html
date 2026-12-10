@@ -840,6 +840,39 @@
     .markdown-section[data-kc-filter="out"] .kc-item:not(.is-out),
     .markdown-section[data-kc-filter="etc"] .kc-item:not(.is-etc) { display: none; }
 
+    /* 최종 적중 키포인트 (summary/13) — 한 줄 키포인트 + 접힌 원문, ★만 보기 */
+    .markdown-section .kp-lead { color: var(--apple-subtext); font-size: 14px; margin: 4px 0 10px; }
+    .markdown-section .kp-tools { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 4px; }
+    .markdown-section .kp-tools button {
+      font: inherit; font-size: 14px; font-weight: 700; padding: 8px 16px; border-radius: 999px; cursor: pointer;
+      background: #fff; color: var(--apple-text); border: 1px solid var(--apple-border);
+    }
+    .markdown-section .kp-tools button[aria-pressed="true"] { background: var(--apple-blue); color: #fff; border-color: var(--apple-blue); }
+    .markdown-section .kp-topic {
+      background: #fff; border: 1px solid var(--apple-border); border-radius: 16px; padding: 6px 14px 4px; margin: 12px 0;
+    }
+    .markdown-section .kp-topic-title { font-size: 13px; font-weight: 800; color: var(--apple-blue); padding: 8px 0 2px; }
+    .markdown-section .kp-item { padding: 9px 0 7px; }
+    .markdown-section .kp-item + .kp-item { border-top: 1px solid var(--apple-border); }
+    .markdown-section .kp-point { font-size: 15.5px; line-height: 1.65; overflow-wrap: anywhere; }
+    .markdown-section .kp-point b { color: #b91c1c; }
+    .markdown-section .kp-star { color: #f59e0b; font-weight: 900; margin-right: 4px; }
+    .markdown-section .kp-item.is-hit .kp-point { font-weight: 600; }
+    .markdown-section .kp-kc {
+      display: inline-block; font-size: 11.5px; font-weight: 800; color: #7c3aed; background: rgba(124, 58, 237, 0.1);
+      border-radius: 999px; padding: 0 8px; margin-left: 2px; text-decoration: none; white-space: nowrap;
+    }
+    .markdown-section .kp-src > summary { font-size: 12.5px; color: var(--apple-subtext); cursor: pointer; margin-top: 2px; width: max-content; }
+    .markdown-section .kp-src blockquote { margin: 6px 0; font-size: 13.5px; }
+    .markdown-section .kp-src cite { font-style: normal; font-size: 12px; }
+    .markdown-section.kp-only-hit .kp-item:not(.is-hit) { display: none; }
+    .markdown-section.kp-only-hit .kp-topic:not(:has(.is-hit)) { display: none; }
+    .markdown-section .kp-confuse {
+      background: #fffbeb; border: 1px solid rgba(217, 119, 6, 0.25); border-radius: 16px; padding: 10px 12px; margin: 12px 0;
+    }
+    .markdown-section .kp-confuse-title { font-weight: 800; margin-bottom: 6px; }
+    .markdown-section .kp-confuse table { margin: 0; width: 100%; font-size: 14px; }
+
     /* 파이널 체크 (summary/12) — 누르면 체크, 이 기기에 저장 */
     .markdown-section .fc-lead { color: var(--apple-subtext); font-size: 14.5px; margin: 6px 0 12px; }
     .markdown-section .fc-progress {
@@ -1318,6 +1351,17 @@
       font-size: 15px !important;
       padding: 14px 0 !important;
     }
+
+    /* 최종 적중 키포인트: 원문은 작은 글자 링크로만 (전역 details 상자 모양 덮어씀) */
+    .markdown-section details.kp-src, .markdown-section details.kp-src[open] {
+      background: transparent !important; border: 0 !important; border-radius: 0 !important;
+      padding: 0 !important; margin: 2px 0 0 !important; box-shadow: none !important;
+    }
+    .markdown-section details.kp-src > summary {
+      font-size: 12.5px !important; font-weight: 600 !important; color: var(--apple-subtext) !important;
+      padding: 2px 0 !important; display: inline-block;
+    }
+    .markdown-section details.fc-kc > summary { padding: 10px 4px !important; }
 
     /* Lesson Footer Nav (CTA Buttons) */
     .lesson-footer-nav {
@@ -1833,7 +1877,7 @@
 
   <script>
     // 배포 버전 (push 전에 web_builder.py가 갱신하고 version.json에도 같은 값을 씀)
-    var BUILD = '20261210-224419';
+    var BUILD = '20261210-225439';
 
     /* ---------- 배포 후 자동 갱신 (강제 새로고침 불필요) ----------
        GitHub Pages는 10분, nginx는 설정에 따라 그 이상 브라우저가 파일을 캐시할 수 있음.
@@ -2276,6 +2320,33 @@
         });
         a.parentNode.insertBefore(b, a.nextSibling);
       });
+    }
+
+    /* ---------- 최종 적중 키포인트: ★만 보기 · 원문 모두 펼치기 (★만 보기는 기억) ---------- */
+    function keyPoints() {
+      var sec = document.querySelector('.markdown-section');
+      var tools = sec && sec.querySelector('.kp-tools');
+      if (!tools) return;
+      var KEY = 'hyedu.kp.onlyhit';
+      var only = false;
+      try { only = localStorage.getItem(KEY) === '1'; } catch (e) {}
+      var fb = tools.querySelector('.kp-filter'), ob = tools.querySelector('.kp-open');
+      function paint() {
+        sec.classList.toggle('kp-only-hit', only);
+        fb.setAttribute('aria-pressed', only ? 'true' : 'false');
+      }
+      fb.addEventListener('click', function () {
+        only = !only;
+        try { localStorage.setItem(KEY, only ? '1' : '0'); } catch (e) {}
+        paint();
+      });
+      ob.addEventListener('click', function () {
+        var open = ob.getAttribute('aria-pressed') !== 'true';
+        ob.setAttribute('aria-pressed', open ? 'true' : 'false');
+        ob.textContent = open ? '원문 모두 접기' : '원문 모두 펼치기';
+        Array.prototype.forEach.call(sec.querySelectorAll('details.kp-src'), function (d) { d.open = open; });
+      });
+      paint();
     }
 
     /* ---------- 파이널 체크: .fc-item 칸을 누르면 체크, 이 기기에 저장 ---------- */
@@ -2786,6 +2857,7 @@
         });
         kichulBadges();
         finalChecks();
+        keyPoints();
         pageTabs();
         lectureEntry();
         window.hyeduSetDrawer(false);
