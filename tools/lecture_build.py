@@ -181,4 +181,4 @@ def build(base: Path):
         data = {"unit": unit, "doc": doc, "title": title, "steps": steps, "chapters": chs, "kichul": kc}
         (out_dir / f"u{unit:02d}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         total += len(steps)
-    print(f"🎬 슬라이드 강의: 7개 단원 {total}장 (교본 슬라이드 + 핵심노트 줄) → lecture/")
+    print(f"🎬 슬라이드 강의: {len(UNIT_PAGES)}개 단원 {total}장 (교본 슬라이드 + 핵심노트 줄) → lecture/")

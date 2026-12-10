@@ -1,8 +1,8 @@
 <div class="apple-hero">
   <div class="apple-hero-eyebrow">2026 연세대학교 의료원 일반직 간호사 3급 승진고시</div>
-  <h1 class="apple-hero-title">시험범위 핵심정리.<br><span>2026 교본 7개 단원 · 2026 소식지 20개 호 · 2023–2025 기출.</span></h1>
+  <h1 class="apple-hero-title">시험범위 핵심정리.<br><span>2026 교본 8개 단원 · 2026 소식지 20개 호 · 2023–2025 기출.</span></h1>
   <p class="apple-hero-desc">
-    2026 3급 승진교육 교본 7개 단원과 2026년 연세의료원 소식지(제977호~제996호)를 한 곳에 정리했습니다. 2023–2025 기출 복원부터 실전 모의고사까지 원문 쪽 번호와 함께 학습하세요.
+    2026 3급 승진교육 교본 8개 단원과 2026년 연세의료원 소식지(제977호~제996호)를 한 곳에 정리했습니다. 2023–2025 기출 복원부터 실전 모의고사까지 원문 쪽 번호와 함께 학습하세요.
   </p>
 </div>
 
@@ -11,7 +11,7 @@
     <div>
       <span class="card-tag">문제풀이 공간 • 별도 화면</span>
       <h4>🧪 단원별 문제만 풀기</h4>
-      <p>기본강의(교본 7개 단원)와 소식지(977~996호)를 단원·호별로 골라 풉니다. 한 문제씩 바로 확인하거나 시험처럼 끝에 채점하고, 틀린 문제와 ★ 표시한 문제만 다시 풀 수 있습니다.</p>
+      <p>기본강의(교본 8개 단원)와 소식지(977~996호)를 단원·호별로 골라 풉니다. 한 문제씩 바로 확인하거나 시험처럼 끝에 채점하고, 틀린 문제와 ★ 표시한 문제만 다시 풀 수 있습니다.</p>
     </div>
     <div class="card-footer">
       <span>✍️ 교본 · 소식지 단원별</span>
@@ -22,7 +22,7 @@
     <div>
       <span class="card-tag">문제풀이 공간 • 고난도</span>
       <h4>🔥 고난도 문제 (중·상)</h4>
-      <p>교본 7개 단원과 소식지(977~996호)에서 보기마다 원문의 숫자·주체·목록을 바꿔 넣은 중·상 난이도 문제를 단원·호별로 골라 풉니다.</p>
+      <p>교본 8개 단원과 소식지(977~996호)에서 보기마다 원문의 숫자·주체·목록을 바꿔 넣은 중·상 난이도 문제를 단원·호별로 골라 풉니다.</p>
     </div>
     <div class="card-footer">
       <span>🔥 교본 · 소식지 중·상 난이도</span>
@@ -33,7 +33,7 @@
 
 <div style="margin: 40px 0 20px;">
   <div style="font-size: 12.5px; font-weight: 700; color: var(--apple-blue); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px;">COURSE CATALOG</div>
-  <h2 style="margin: 0; border: none; font-size: 26px; font-weight: 700; letter-spacing: -0.025em;">학습 메뉴. <span style="color: var(--apple-subtext); font-weight: 500;">교본 7개 단원과 연습 도구.</span></h2>
+  <h2 style="margin: 0; border: none; font-size: 26px; font-weight: 700; letter-spacing: -0.025em;">학습 메뉴. <span style="color: var(--apple-subtext); font-weight: 500;">교본 8개 단원과 연습 도구.</span></h2>
   <p style="color: var(--apple-subtext); margin-top: 8px; font-size: 15px; margin-bottom: 0;">아래 카드를 누르면 핵심노트 · 슬라이드 강의 · 단원평가 · 모의고사 · 기출 복원으로 바로 이동합니다.</p>
 </div>
 
@@ -135,6 +135,18 @@
     </div>
   </a>
 
+  <a class="course-card" href="#/summary/11_근로기준법.md">
+    <div>
+      <span class="card-tag">제8강 • 교본 8단원</span>
+      <h4>⚖️ 근로기준법</h4>
+      <p>근로자·사용자 · 적용범위(상시 5명) · 근로계약·해고 제한·부당해고 구제 · 임금(평균·통상임금, 지급 4원칙) · 근로시간·휴게·휴일·연차 · 여성과 소년 · 직장 내 괴롭힘 · 재해보상 · 취업규칙 · 벌칙</p>
+    </div>
+    <div class="card-footer">
+      <span>📄 교본 53쪽 핵심노트</span>
+      <span>강의 시작 ➔</span>
+    </div>
+  </a>
+
   <a class="course-card" href="#/summary/09_2026_소식지_핵심노트.md">
     <div>
       <span class="card-tag">특강 • 2026 소식지 20개 호</span>
@@ -163,10 +175,10 @@
     <div>
       <span class="card-tag">파이널 • 숫자 암기노트</span>
       <h4>🧠 파이널 숫자 암기노트</h4>
-      <p>7개 단원 핵심노트의 숫자 암기표를 한곳에 모았습니다. 단원별 탭으로 보고, 쪽 번호를 누르면 2026 교본 원본 지면이 열립니다.</p>
+      <p>8개 단원 핵심노트의 숫자 암기표를 한곳에 모았습니다. 단원별 탭으로 보고, 쪽 번호를 누르면 2026 교본 원본 지면이 열립니다.</p>
     </div>
     <div class="card-footer">
-      <span>🧠 7개 단원 숫자 암기표</span>
+      <span>🧠 8개 단원 숫자 암기표</span>
       <span>암기노트 열기 ➔</span>
     </div>
   </a>
@@ -175,7 +187,7 @@
     <div>
       <span class="card-tag">슬라이드 강의 • 음성 재생</span>
       <h4>▶ 한 장씩 넘겨 보는 슬라이드 강의</h4>
-      <p>7개 단원 핵심노트를 짧은 슬라이드로 나눠 한 장씩 넘겨 보거나, 음성으로 읽어 주는 강의처럼 자동 재생합니다. 구간마다 확인 문제가 나옵니다.</p>
+      <p>8개 단원 핵심노트를 짧은 슬라이드로 나눠 한 장씩 넘겨 보거나, 음성으로 읽어 주는 강의처럼 자동 재생합니다. 구간마다 확인 문제가 나옵니다.</p>
     </div>
     <div class="card-footer">
       <span>▶ 각 핵심노트 맨 위에서도 시작</span>
@@ -186,7 +198,7 @@
   <a class="course-card" href="#/quiz/01_의료원현황_단원평가.md">
     <div>
       <span class="card-tag">단원평가 • 문제은행</span>
-      <h4>✍️ 7개 단원 단원평가</h4>
+      <h4>✍️ 8개 단원 단원평가</h4>
       <p>2026 교본 원문을 근거로 옳은 설명과 틀린 설명을 구별하는 객관식 문제를 풉니다. 채점하면 교본 원문과 쪽 번호를 보여 줍니다.</p>
     </div>
     <div class="card-footer">
@@ -198,11 +210,11 @@
   <a class="course-card" href="#/mock/01_실전모의고사_1회.md">
     <div>
       <span class="card-tag">실전 모의고사 • 채점</span>
-      <h4>📝 실전 모의고사 1·2·3회 (회당 20문항)</h4>
-      <p>교본 7개 단원에서 출제 · 채점 후 점수, 단원별 정답 수, 문항별 교본 원문 근거(쪽수) 확인</p>
+      <h4>📝 실전 모의고사 1·2·3회 (회당 23문항)</h4>
+      <p>교본 8개 단원에서 출제 · 채점 후 점수, 단원별 정답 수, 문항별 교본 원문 근거(쪽수) 확인</p>
     </div>
     <div class="card-footer">
-      <span>⏱️ 회당 20문항</span>
+      <span>⏱️ 회당 23문항</span>
       <span>응시하기 ➔</span>
     </div>
   </a>
@@ -211,10 +223,10 @@
     <div>
       <span class="card-tag">e-book 서재 • 형광펜·밑줄·메모</span>
       <h4>📖 교본 · 소식지 e-book</h4>
-      <p>교본 7권과 2026 연세의료원 소식지 20호를 원본 지면 그대로 넘겨 보며 형광펜·밑줄·메모 (기기 간 동기화 지원)</p>
+      <p>교본 8권과 2026 연세의료원 소식지 20호를 원본 지면 그대로 넘겨 보며 형광펜·밑줄·메모 (기기 간 동기화 지원)</p>
     </div>
     <div class="card-footer">
-      <span>📖 26권 · 305쪽</span>
+      <span>📖 29권 · 375쪽</span>
       <span>서재 열기 ➔</span>
     </div>
   </a>
@@ -257,8 +269,8 @@
 <div class="step-container">
   <div class="step-card">
     <span class="step-num">STEP 1</span>
-    <div class="step-title">정규 7대 코스 수강</div>
-    <div class="step-desc">핵심노트 · 슬라이드 강의로 7개 단원 학습</div>
+    <div class="step-title">정규 8대 코스 수강</div>
+    <div class="step-desc">핵심노트 · 슬라이드 강의로 8개 단원 학습</div>
   </div>
   <div class="step-arrow">➔</div>
   <div class="step-card">

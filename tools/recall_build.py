@@ -15,7 +15,7 @@ def widget(src, part, kind=None):
 
 
 def build(base):
-    units = {u: json.loads((base / f"quiz/u{u:02d}.json").read_text(encoding="utf-8")) for u in range(1, 8)}
+    units = {u: json.loads((base / f"quiz/u{u:02d}.json").read_text(encoding="utf-8")) for u in range(1, 9)}
     news = json.loads((base / "quiz/w01.json").read_text(encoding="utf-8"))
     questions = [q for data in [*units.values(), news] for pool in data['parts'].values() for q in pool]
     counts = {kind: sum(practice_type(q) == kind for q in questions) for kind in ('ox', 'blank')}
@@ -28,7 +28,7 @@ def build(base):
     write("README.md", f'''<div class="lecture-header-box">
   <span class="lecture-badge">보관 문제 · 선택 학습</span>
   <h2>O/X · 빈칸채우기 보관함</h2>
-  <p>교본 7개 단원과 2026 소식지의 O/X·빈칸 문제를 모았습니다. 필요할 때 이 메뉴에서 따로 연습하세요.</p>
+  <p>교본 8개 단원과 2026 소식지의 O/X·빈칸 문제를 모았습니다. 필요할 때 이 메뉴에서 따로 연습하세요.</p>
 </div>
 
 <div class="course-grid">

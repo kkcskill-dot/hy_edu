@@ -17,7 +17,8 @@ import quiz_items  # noqa: E402
 
 BASE = Path(__file__).resolve().parents[1]
 MODULES = ("exam_u01", "exam_u02", "exam_u03", "exam_u04a", "exam_u04b",
-           "exam_u05", "exam_u06a", "exam_u06b", "exam_u07")
+           "exam_u05", "exam_u06a", "exam_u06b", "exam_u07",
+           "exam_u08a", "exam_u08b")
 # 문제풀이 공간 문항에서 새로 확인한 OCR 오타 (쪽 이미지 기준) — 문서, 쪽 → (OCR, 실제)
 OCR_FIX = {("unit06", 3): [("제5창", "제5장")], ("unit07", 5): [("항복", "항목")], ("unit07", 15): [("업무정치", "업무정지")]}
 IMG_OK = {}
